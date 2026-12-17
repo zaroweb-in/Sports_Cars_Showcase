@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CARS, type CarId, getPaintForCar } from '@/data/cars';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { getCarSideSvgDataUrl } from '@/lib/carMesh';
 import { allSevenRoom } from '@/lib/rooms/AllSevenRoom';
@@ -72,6 +73,11 @@ export function AllSevenSection() {
       >
         {!webglSupported && (
           <div className="allseven-fallback">
+            <img
+              src={assetUrl(isNight ? '/screenshots/14-all-seven-night.jpg' : '/screenshots/13-all-seven.jpg')}
+              alt="All seven cars from above"
+              style={{ gridColumn: '1 / -1', width: '100%', maxHeight: '36vh', objectFit: 'cover' }}
+            />
             {CARS.map((c) => (
               <button
                 key={c.id}

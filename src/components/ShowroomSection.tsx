@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { CARS, type CarId, getCarById, getPaintForCar } from '@/data/cars';
+import { CARS, getCarById, getPaintForCar } from '@/data/cars';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { getCarSideSvgDataUrl } from '@/lib/carMesh';
 import { showroomRoom } from '@/lib/rooms/ShowroomRoom';
@@ -182,6 +183,17 @@ export function ShowroomSection() {
         {!webglSupported && (
           <div className="no-webgl-fallback">
             <img
+              src={assetUrl(
+                showOutside
+                  ? '/screenshots/01-hero.jpg'
+                  : showStudio
+                  ? '/screenshots/04-studio.jpg'
+                  : '/screenshots/03-bay.jpg'
+              )}
+              alt={(showStudio ? studioCar : activeHallCar).fullName}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0, opacity: 0.55 }}
+            />
+            <img
               src={getCarSideSvgDataUrl(
                 showStudio ? studioCar : activeHallCar,
                 getPaintForCar(
@@ -190,6 +202,7 @@ export function ShowroomSection() {
                 )
               )}
               alt={(showStudio ? studioCar : activeHallCar).fullName}
+              style={{ position: 'relative', zIndex: 1 }}
             />
           </div>
         )}

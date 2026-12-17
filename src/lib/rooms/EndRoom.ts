@@ -131,6 +131,10 @@ export class EndRoom implements SceneRoom {
   }
 
   public build(): void {
+    this.scene.clear();
+    this.rigs.clear();
+    this.letters = [];
+    this.world = new CANNON.World({ gravity: new CANNON.Vec3(0, -18, 0) });
     this.scene.background = new THREE.Color('#070a0f');
     if (stageEngine.envMap) {
       this.scene.environment = stageEngine.envMap;

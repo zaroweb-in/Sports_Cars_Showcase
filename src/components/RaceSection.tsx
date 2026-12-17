@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CARS, getPaintForCar } from '@/data/cars';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { getCarSideSvgDataUrl } from '@/lib/carMesh';
 import { raceRoom, type RaceTelemetry } from '@/lib/rooms/RaceRoom';
@@ -64,6 +65,11 @@ export function RaceSection() {
       <div ref={paneRef} className="race-pane scene-pane">
         {!webglSupported && (
           <div className="race-fallback-grid">
+            <img
+              src={assetUrl('/screenshots/07-race.jpg')}
+              alt="0 to 100 race"
+              style={{ gridColumn: '1 / -1', width: '100%', maxHeight: '38vh', objectFit: 'cover' }}
+            />
             {CARS.map((c) => (
               <img
                 key={c.id}

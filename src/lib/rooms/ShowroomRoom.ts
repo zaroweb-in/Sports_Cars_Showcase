@@ -125,6 +125,15 @@ export class ShowroomRoom implements SceneRoom {
   private camLook = new THREE.Vector3(0, 2.4, 0);
 
   public build(): void {
+    this.scene.clear();
+    this.rigs.clear();
+    this.blades = [];
+    this.bladeBaseX = [];
+    this.bayWallMeshes = [];
+    this.bayWallMaterials = [];
+    this.bayWallLastKey = [];
+    this.baySpotLights = [];
+
     this.scene.background = new THREE.Color('#05070a');
     this.scene.fog = new THREE.Fog('#05070a', 28, 95);
     if (stageEngine.envMap) {
@@ -239,12 +248,22 @@ export class ShowroomRoom implements SceneRoom {
     roofHall.position.set(0, 8.4, -36);
     this.scene.add(roofHall);
 
-    // Overhead hall light strips
+    // Overhead hall gable chevron neon ribs & suspended softboxes (matching 02-hall.jpg)
     const stripMat = new THREE.MeshBasicMaterial({ color: '#eef4ff' });
-    for (let z = 0; z >= -72; z -= 8) {
-      const strip = new THREE.Mesh(new THREE.BoxGeometry(5.5, 0.06, 0.14), stripMat);
-      strip.position.set(0, 8.1, z);
+    const ribNeonMat = new THREE.LineBasicMaterial({ color: '#f3f5f7' });
+    for (let z = 2; z >= -74; z -= 7.5) {
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.06, 1.5), stripMat);
+      strip.position.set(0, 7.2, z);
       this.scene.add(strip);
+
+      const archPts = [
+        new THREE.Vector3(-7.6, 0, z),
+        new THREE.Vector3(-7.6, 5.2, z),
+        new THREE.Vector3(0, 8.3, z),
+        new THREE.Vector3(7.6, 5.2, z),
+        new THREE.Vector3(7.6, 0, z),
+      ];
+      this.scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(archPts), ribNeonMat));
     }
 
     // Build all 7 cars + bay light walls

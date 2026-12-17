@@ -11,7 +11,7 @@ import { getState } from '@/lib/store';
 import type { SceneRoom } from '@/lib/stageEngine';
 import { stageEngine } from '@/lib/stageEngine';
 
-function createDiagonalWallTexture(code: string, hex: string): THREE.CanvasTexture {
+function createDiagonalWallTexture(label: string, hex: string, isName = false): THREE.CanvasTexture {
   const canvas = document.createElement('canvas');
   canvas.width = 1024;
   canvas.height = 512;
@@ -32,12 +32,13 @@ function createDiagonalWallTexture(code: string, hex: string): THREE.CanvasTextu
   ctx.fill();
   ctx.restore();
 
-  // Model code split cleanly across the slash
-  ctx.font = '800 185px Archivo, Arial, sans-serif';
+  // Model code or driver name split cleanly across the slash
+  const fontSize = isName ? Math.max(76, Math.min(130, Math.round(920 / Math.max(4, label.length)))) : 185;
+  ctx.font = `800 ${fontSize}px Archivo, Arial, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillStyle = '#05070a';
-  ctx.fillText(code, 512, 230);
+  ctx.fillStyle = isName ? '#f3f5f7' : '#05070a';
+  ctx.fillText(label, 512, 230);
 
   // Subtle vertical steel wall ribs
   ctx.fillStyle = 'rgba(0,0,0,0.18)';
@@ -65,6 +66,11 @@ export class BookRoom implements SceneRoom {
   private carDriveX = 0;
   private drivingOff = false;
   private flashTimer = 0;
+  private wallDriverName = '';
+
+  public setDriverName(name: string): void {
+    this.wallDriverName = name.trim();
+  }
 
   public selectCar(carId: CarId): void {
     if (carId === this.activeCarId && !this.drivingOff) return;
@@ -81,6 +87,7 @@ export class BookRoom implements SceneRoom {
   public resetCarPosition(): void {
     this.drivingOff = false;
     this.carDriveX = 0;
+    this.wallDriverName = '';
   }
 
   /**
@@ -125,6 +132,9 @@ export class BookRoom implements SceneRoom {
   }
 
   public build(): void {
+    this.scene.clear();
+    this.rigs.clear();
+    this.lastWallKey = '';
     this.scene.background = new THREE.Color('#070a0f');
     if (stageEngine.envMap) {
       this.scene.environment = stageEngine.envMap;
@@ -170,11 +180,13 @@ export class BookRoom implements SceneRoom {
 
     const car = getCarById(this.activeCarId);
     const paint = getPaintForCar(car, state.paints[car.id]);
-    const wallKey = `${car.id}:${paint.id}`;
+    const labelText = this.drivingOff && this.wallDriverName ? this.wallDriverName : car.code;
+    const isDriverWall = Boolean(this.drivingOff && this.wallDriverName);
+    const wallKey = `${car.id}:${paint.id}:${labelText}:${isDriverWall}`;
     if (wallKey !== this.lastWallKey) {
       this.lastWallKey = wallKey;
       const old = this.wallMat.map;
-      this.wallMat.map = createDiagonalWallTexture(car.code, paint.lightHex);
+      this.wallMat.map = createDiagonalWallTexture(labelText, paint.lightHex, isDriverWall);
       this.wallMat.needsUpdate = true;
       old?.dispose();
     }

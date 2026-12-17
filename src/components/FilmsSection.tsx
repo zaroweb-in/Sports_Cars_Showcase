@@ -129,13 +129,23 @@ export function FilmsSection() {
   const [inView, setInView] = useState(false);
 
   const springRef = useRef({ val: 2, vel: 0, target: 2 });
+  const sweptOnceRef = useRef(false);
+  const touchXRef = useRef<number | null>(null);
 
-  // Intersection + scroll-driven needle target (pseudocode #15)
+  // Intersection + arrival needle sweep + scroll-driven needle target (pseudocode #15)
   useEffect(() => {
     const sec = secRef.current;
     if (!sec) return;
     const obs = new IntersectionObserver(
-      (entries) => setInView(Boolean(entries[0]?.isIntersecting)),
+      (entries) => {
+        const visible = Boolean(entries[0]?.isIntersecting);
+        setInView(visible);
+        if (visible && !sweptOnceRef.current && !reducedMotion) {
+          sweptOnceRef.current = true;
+          springRef.current.val = 0;
+          springRef.current.vel = 22;
+        }
+      },
       { threshold: 0.25 }
     );
     obs.observe(sec);
@@ -255,7 +265,23 @@ export function FilmsSection() {
           <div className="films-credit">{activeFilm.sourceCredit}</div>
         </div>
 
-        <div className="rev-dial-wrap">
+        <div
+          className="rev-dial-wrap"
+          onTouchStart={(e) => {
+            touchXRef.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchXRef.current === null) return;
+            const dx = (e.changedTouches[0]?.clientX ?? touchXRef.current) - touchXRef.current;
+            touchXRef.current = null;
+            if (Math.abs(dx) > 42) {
+              const next = Math.max(0, Math.min(FILMS.length - 1, activeIndex + (dx < 0 ? 1 : -1)));
+              baylineAudio.playClick(500);
+              setActiveIndex(next);
+              springRef.current.target = next;
+            }
+          }}
+        >
           <div className="rev-wedges">
             {FILMS.map((film, i) => {
               const b = wedgeBounds[i];
@@ -375,3 +401,4 @@ export function FilmsSection() {
     </section>
   );
 }
+

@@ -72,6 +72,8 @@ export class StageEngine {
   private disposed = false;
 
   public init(canvas: HTMLCanvasElement): boolean {
+    this.disposed = false;
+    this.lastTime = 0;
     if (this.renderer) return true;
     try {
       const renderer = new THREE.WebGLRenderer({
@@ -242,8 +244,10 @@ export class StageEngine {
     cancelAnimationFrame(this.rafId);
     for (const p of this.panes) {
       p.room.dispose?.();
+      p.room.built = false;
     }
     this.panes = [];
+    this.buildQueue = [];
     this.envMap?.dispose();
     this.renderer?.dispose();
     this.renderer = null;

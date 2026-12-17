@@ -50,6 +50,10 @@ export class TunnelRoom implements SceneRoom {
   }
 
   public build(): void {
+    this.scene.clear();
+    this.rigs.clear();
+    this.threads = [];
+    this.fanGroup.clear();
     this.scene.background = new THREE.Color('#040c1a');
     this.scene.fog = new THREE.Fog('#040c1a', 14, 42);
     if (stageEngine.envMap) {

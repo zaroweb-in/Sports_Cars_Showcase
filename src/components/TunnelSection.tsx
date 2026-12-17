@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { type CarId, getCarById, getPaintForCar, WIND_TUNNEL_CAR_IDS } from '@/data/cars';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { getCarSideSvgDataUrl } from '@/lib/carMesh';
 import { tunnelRoom } from '@/lib/rooms/TunnelRoom';
@@ -56,7 +57,12 @@ export function TunnelSection() {
       <div ref={paneRef} className="tunnel-pane scene-pane" onPointerMove={onPointerMove}>
         {!webglSupported && (
           <div className="no-webgl-fallback">
-            <img src={getCarSideSvgDataUrl(car, paint)} alt={car.fullName} />
+            <img
+              src={assetUrl(showPressure ? '/screenshots/09-pressure.jpg' : '/screenshots/08-wind-tunnel.jpg')}
+              alt={car.fullName}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0, opacity: 0.6 }}
+            />
+            <img src={getCarSideSvgDataUrl(car, paint)} alt={car.fullName} style={{ position: 'relative', zIndex: 1 }} />
           </div>
         )}
 

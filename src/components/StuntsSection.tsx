@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { STUNT_CARDS, type StuntCard } from '@/data/stunts';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { useAppState } from '@/lib/store';
 import './StuntsSection.css';
@@ -129,7 +130,11 @@ export function StuntsSection() {
   });
 
   useEffect(() => {
-    setThumbs(STUNT_CARDS.map((c) => renderProceduralStuntPhoto(c)));
+    setThumbs(
+      STUNT_CARDS.map((c) =>
+        c.photoPath ? assetUrl(c.photoPath) : renderProceduralStuntPhoto(c)
+      )
+    );
   }, []);
 
   // Spring throw + per-card tail swing physics loop (pseudocode #14)
@@ -366,7 +371,11 @@ export function StuntsSection() {
         >
           <div className="lightbox-card" onClick={(e) => e.stopPropagation()}>
             <img
-              src={renderProceduralStuntPhoto(lightboxCard, 1100, 720)}
+              src={
+                lightboxCard.photoPath
+                  ? assetUrl(lightboxCard.photoPath)
+                  : renderProceduralStuntPhoto(lightboxCard, 1100, 720)
+              }
               alt={`${lightboxCard.title} — ${lightboxCard.car}`}
               className="lightbox-img"
             />
@@ -377,13 +386,39 @@ export function StuntsSection() {
                   {lightboxCard.caption} · {lightboxCard.car} ({lightboxCard.credit})
                 </p>
               </div>
-              <button
-                type="button"
-                className="btn-accent"
-                onClick={() => setLightboxCard(null)}
-              >
-                Close
-              </button>
+              <div style={{ display: 'flex', gap: '0.5rem' }}>
+                <button
+                  type="button"
+                  className="arrow-btn"
+                  aria-label="Previous stunt photo"
+                  onClick={() => {
+                    const idx = STUNT_CARDS.findIndex((c) => c.id === lightboxCard.id);
+                    const prev = STUNT_CARDS[(idx - 1 + STUNT_CARDS.length) % STUNT_CARDS.length];
+                    setLightboxCard(prev);
+                  }}
+                >
+                  Prev
+                </button>
+                <button
+                  type="button"
+                  className="arrow-btn"
+                  aria-label="Next stunt photo"
+                  onClick={() => {
+                    const idx = STUNT_CARDS.findIndex((c) => c.id === lightboxCard.id);
+                    const next = STUNT_CARDS[(idx + 1) % STUNT_CARDS.length];
+                    setLightboxCard(next);
+                  }}
+                >
+                  Next
+                </button>
+                <button
+                  type="button"
+                  className="btn-accent"
+                  onClick={() => setLightboxCard(null)}
+                >
+                  Back to the road
+                </button>
+              </div>
             </div>
           </div>
         </div>

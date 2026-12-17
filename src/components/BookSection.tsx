@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CARS, type CarId, getCarById, getPaintForCar } from '@/data/cars';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { getCarSideSvgDataUrl } from '@/lib/carMesh';
 import { bookRoom } from '@/lib/rooms/BookRoom';
@@ -67,6 +68,7 @@ export function BookSection() {
       return;
     }
     setNameError('');
+    bookRoom.setDriverName(clean);
     const snap = bookRoom.capturePassSnapshot();
     if (snap) setSnapshotUrl(snap);
     setStamped(true);
@@ -148,7 +150,10 @@ export function BookSection() {
       <div ref={paneRef} className="book-pane scene-pane">
         {!webglSupported && (
           <div className="no-webgl-fallback">
-            <img src={getCarSideSvgDataUrl(car, paint)} alt={car.fullName} />
+            <img
+              src={assetUrl(stamped ? '/screenshots/16-pass.jpg' : '/screenshots/15-book.jpg')}
+              alt={car.fullName}
+            />
           </div>
         )}
 
@@ -295,7 +300,7 @@ export function BookSection() {
                       bookRoom.resetCarPosition();
                     }}
                   >
-                    Make another
+                    Bring it back
                   </button>
                 </div>
               </div>

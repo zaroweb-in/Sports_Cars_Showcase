@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { assetUrl } from '@/lib/assets';
 import { LOGO_ROOFLINE_POINTS, LOGO_UNDERBODY_POINTS, LOGO_WHEELS } from '@/lib/logoPoints';
 import { setState, useAppState } from '@/lib/store';
 import './Preloader.css';
 
 export function Preloader() {
   const { preloaderDone, reducedMotion } = useAppState();
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const hostRef = useRef<HTMLDivElement | null>(null);
   const [pct, setPct] = useState(0);
   const [parking, setParking] = useState(false);
   const [parkOffset, setParkOffset] = useState({ x: 0, y: 0, scale: 1 });
@@ -20,13 +21,24 @@ export function Preloader() {
       return () => clearTimeout(t);
     }
 
-    const canvas = canvasRef.current;
-    let rafId = 0;
+    const host = hostRef.current;
+    if (!host) return;
 
-    if (canvas && 'transferControlToOffscreen' in canvas && typeof Worker !== 'undefined') {
+    // Create canvas dynamically so React StrictMode double-mount never transfers the same canvas twice
+    const canvas = document.createElement('canvas');
+    canvas.width = 300;
+    canvas.height = 110;
+    canvas.className = 'preloader-canvas';
+    host.innerHTML = '';
+    host.appendChild(canvas);
+
+    let rafId = 0;
+    let finishTimeoutId = 0;
+
+    if ('transferControlToOffscreen' in canvas && typeof Worker !== 'undefined') {
       try {
         const offscreen = canvas.transferControlToOffscreen();
-        const worker = new Worker('/preloader-worker.js');
+        const worker = new Worker(assetUrl('/preloader-worker.js'));
         workerRef.current = worker;
         worker.postMessage(
           {
@@ -42,7 +54,7 @@ export function Preloader() {
           [offscreen]
         );
       } catch {
-        // Fallback handled below if transfer fails
+        // Fallback: no worker available
       }
     }
 
@@ -51,10 +63,9 @@ export function Preloader() {
 
     const finishPreloader = () => {
       const headerLogo = document.getElementById('bayline-header-logo');
-      const canvasEl = canvasRef.current;
-      if (headerLogo && canvasEl) {
+      if (headerLogo) {
         const hr = headerLogo.getBoundingClientRect();
-        const cr = canvasEl.getBoundingClientRect();
+        const cr = canvas.getBoundingClientRect();
         setParkOffset({
           x: hr.left + hr.width * 0.5 - (cr.left + cr.width * 0.5),
           y: hr.top + hr.height * 0.5 - (cr.top + cr.height * 0.5),
@@ -62,15 +73,15 @@ export function Preloader() {
         });
       }
       setParking(true);
-      setTimeout(() => {
+      finishTimeoutId = window.setTimeout(() => {
         setState({ loadProgress: 1, preloaderDone: true });
-      }, 650);
+      }, 620);
     };
 
     const tick = (now: number) => {
       const dt = (now - start) / 1000;
-      const target = skippedRef.current ? 1 : Math.min(1, dt / 1.55);
-      current += (target - current) * 0.14 + 0.004;
+      const target = skippedRef.current ? 1 : Math.min(1, dt / 1.45);
+      current += (target - current) * 0.14 + 0.005;
       const clamped = Math.min(1, current);
       setPct(Math.round(clamped * 100));
       workerRef.current?.postMessage({ type: 'progress', value: clamped });
@@ -94,8 +105,11 @@ export function Preloader() {
 
     return () => {
       cancelAnimationFrame(rafId);
+      clearTimeout(finishTimeoutId);
       window.removeEventListener('keydown', onKeyDown);
       workerRef.current?.terminate();
+      workerRef.current = null;
+      host.innerHTML = '';
     };
   }, [reducedMotion]);
 
@@ -122,7 +136,7 @@ export function Preloader() {
             : undefined
         }
       >
-        <canvas ref={canvasRef} width={300} height={110} className="preloader-canvas" />
+        <div ref={hostRef} className="preloader-canvas-host" />
         {!parking && (
           <div className="preloader-meta tabular">
             <span>Preparing showroom</span>

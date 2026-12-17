@@ -63,6 +63,10 @@ export class RaceRoom implements SceneRoom {
   }
 
   public build(): void {
+    this.scene.clear();
+    this.rigs.clear();
+    this.roadStripes = [];
+    this.laneBars = [];
     this.scene.background = new THREE.Color('#eceef1');
     this.scene.fog = new THREE.Fog('#eceef1', 26, 78);
     if (stageEngine.envMap) {

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { CARS, getPaintForCar } from '@/data/cars';
+import { assetUrl } from '@/lib/assets';
 import { baylineAudio } from '@/lib/audio';
 import { getCarSideSvgDataUrl } from '@/lib/carMesh';
 import { endRoom } from '@/lib/rooms/EndRoom';
@@ -47,13 +48,19 @@ export function EndSection() {
       >
         {!webglSupported && (
           <div className="end-fallback">
-            <div className="end-fallback-letters wide-display">BAYLINE</div>
+            <img
+              src={assetUrl('/screenshots/17-the-end.jpg')}
+              alt="Bayline 3D letters"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', position: 'absolute', inset: 0, opacity: 0.45 }}
+            />
+            <div className="end-fallback-letters wide-display" style={{ position: 'relative', zIndex: 1 }}>BAYLINE</div>
             <img
               src={getCarSideSvgDataUrl(
                 CARS.find((c) => c.id === footerCarId) ?? CARS[5],
                 getPaintForCar(CARS.find((c) => c.id === footerCarId) ?? CARS[5], paints[footerCarId])
               )}
               alt="Selected car"
+              style={{ position: 'relative', zIndex: 1 }}
             />
           </div>
         )}

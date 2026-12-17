@@ -56,6 +56,10 @@ export class AllSevenRoom implements SceneRoom {
   }
 
   public build(): void {
+    this.scene.clear();
+    this.rigs.clear();
+    this.beamMeshes = [];
+    this.bayLabels = [];
     this.scene.background = new THREE.Color('#e6e9ed');
     if (stageEngine.envMap) {
       this.scene.environment = stageEngine.envMap;

@@ -5,6 +5,7 @@ export interface StuntCard {
   caption: string;
   car: string;
   credit: string;
+  photoPath?: string;
   roomColor: string;
   skyTop: string;
   skyBottom: string;
@@ -73,14 +74,15 @@ export const STUNT_CARDS: StuntCard[] = [
   {
     id: 5,
     num: '05',
-    title: 'Switchback',
-    caption: 'Left lock to right lock before the guardrail.',
-    car: 'BMW M5',
-    credit: 'Procedural film grain · Alpine pass',
+    title: 'Mountain road',
+    caption: 'Smoke all the way round the bend.',
+    car: 'BMW M5 Competition',
+    credit: 'Photo by Shashwat Narkhede',
+    photoPath: '/screenshots/11-stunt-open.jpg',
     roomColor: '#1b3536',
     skyTop: '#1e353d',
     skyBottom: '#7898a3',
-    carHex: '#1b2029',
+    carHex: '#6c737d',
     driftAngle: -24,
     smokeDensity: 0.82,
   },
