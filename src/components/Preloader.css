@@ -1,0 +1,57 @@
+.preloader-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--night);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.65s var(--ease-bayline), opacity 0.45s ease;
+}
+
+.preloader-sheet.is-parking {
+  background-color: rgba(5, 7, 10, 0);
+  pointer-events: none;
+}
+
+.preloader-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  transition: transform 0.62s cubic-bezier(0.22, 1.18, 0.36, 1);
+  will-change: transform;
+}
+
+.preloader-canvas {
+  width: 300px;
+  height: 110px;
+  display: block;
+}
+
+.preloader-meta {
+  display: flex;
+  gap: 1.25rem;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.preloader-skip {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--border-dark);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.preloader-skip:hover {
+  color: var(--text);
+  border-color: var(--text);
+}

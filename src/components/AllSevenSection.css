@@ -1,0 +1,80 @@
+.allseven-track {
+  position: relative;
+  height: 220vh;
+}
+
+.allseven-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5rem clamp(1.25rem, 3.2vw, 3rem) 2rem;
+  cursor: pointer;
+  transition: color 0.35s ease;
+}
+
+.allseven-sticky.is-day {
+  color: var(--ink);
+}
+
+.allseven-sticky.is-night {
+  color: var(--text);
+}
+
+.allseven-hit-grid {
+  position: absolute;
+  inset: 14% 4% 28%;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  z-index: 2;
+}
+
+.allseven-hit-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.allseven-bottom {
+  position: relative;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.allseven-heading {
+  margin: 0 0 0.35rem;
+  font-size: clamp(3.4rem, 11vw, 9.5rem);
+  line-height: 0.88;
+}
+
+.allseven-sub {
+  margin: 0;
+  font-size: 0.95rem;
+  opacity: 0.78;
+}
+
+.allseven-fallback {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: auto;
+  z-index: 4;
+}
+
+.allseven-fallback-btn {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid currentColor;
+  padding: 0.5rem;
+  color: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 759px) {
+  .allseven-hit-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(7, 1fr);
+  }
+}

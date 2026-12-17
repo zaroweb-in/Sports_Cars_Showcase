@@ -1,0 +1,109 @@
+.tunnel-section {
+  position: relative;
+  min-height: 100vh;
+  background: #040c1a;
+  color: var(--text);
+  overflow: hidden;
+}
+
+.tunnel-pane {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 5.5rem clamp(1.25rem, 3.2vw, 3rem) 2.2rem;
+}
+
+.tunnel-hero-number {
+  position: absolute;
+  top: clamp(3.5rem, 9vh, 6rem);
+  right: clamp(2rem, 8vw, 8rem);
+  font-size: clamp(6.5rem, 22vw, 19rem);
+  line-height: 0.85;
+  color: rgba(154, 192, 245, 0.24);
+  pointer-events: none;
+  user-select: none;
+}
+
+.tunnel-bottom {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.tunnel-info {
+  max-width: 440px;
+}
+
+.tunnel-metric {
+  font-size: 0.82rem;
+  color: #9ec0f5;
+  margin-bottom: 0.35rem;
+}
+
+.tunnel-name {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.75rem, 3.4vw, 2.75rem);
+}
+
+.tunnel-note {
+  margin: 0 0 0.45rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  max-width: 44ch;
+}
+
+.tunnel-disclaimer {
+  margin: 0;
+  font-size: 0.72rem;
+  color: rgba(243, 245, 247, 0.52);
+}
+
+.tunnel-controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.pressure-btn {
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  background: rgba(4, 12, 26, 0.78);
+  color: var(--text);
+  border: 1px solid rgba(243, 245, 247, 0.42);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pressure-btn.is-active {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tunnel-car-tabs {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.tunnel-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tunnel-tab.is-active {
+  color: #ffffff;
+  border-bottom-color: #ffffff;
+}
